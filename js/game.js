@@ -3426,7 +3426,11 @@
     const best = Save.best.reduce((a, b) => (a === 0 ? b : b === 0 ? a : Math.min(a, b)), 0);
     if (best > 0) txt('best time  ' + fmt(best), 74, 482, 12, MUTED, 'left', 500, '1px');
 
-    txt('A D / ← →  move    SPACE  jump    SHIFT or L  light    ESC  pause    M  mute', 74, 512, 10.5, 'rgba(147,164,192,0.75)', 'left', 500, '0.6px');
+    if (isTouch) {
+      txt('drag the left half to move  ·  tap right to jump  ·  hold the flame to cast', 74, 512, 10.5, 'rgba(147,164,192,0.8)', 'left', 500, '0.5px');
+    } else {
+      txt('A D / ← →  move    SPACE  jump    SHIFT or L  light    ESC  pause    M  mute', 74, 512, 10.5, 'rgba(147,164,192,0.75)', 'left', 500, '0.6px');
+    }
 
 
   }
