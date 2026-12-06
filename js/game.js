@@ -599,6 +599,19 @@
           g.closePath();
           g.fill();
         }
+        // glowworms
+        for (let i = 0; i < 14; i++) {
+          const x = ox + rnd() * W;
+          const y = H * 0.45 + rnd() * H * 0.35;
+          g.save();
+          g.globalCompositeOperation = 'lighter';
+          g.globalAlpha = 0.35 + rnd() * 0.3;
+          g.fillStyle = '#6fe8d8';
+          g.beginPath();
+          g.arc(x, y, 1 + rnd() * 1.4, 0, TAU);
+          g.fill();
+          g.restore();
+        }
       } else {
         const baseY = H * 0.92;
         for (let i = 0; i < 7; i++) {
@@ -1881,7 +1894,7 @@
     SPR.beam = bc;
 
     SPR.warm = glowSprite('rgba(255,176,102,0.95)', 64);
-    SPR.gold = glowSprite('rgba(255,190,110,0.95)', 64);
+    SPR.gold = glowSprite('rgba(255,152,72,0.95)', 64);
     SPR.cool = glowSprite('rgba(150,236,255,0.9)', 64);
     SPR.violet = glowSprite('rgba(170,120,255,0.9)', 64);
     SPR.white = glowSprite('rgba(255,255,255,0.9)', 64);
@@ -2917,6 +2930,26 @@
       if (ex < camera.x - 40 || ex > camera.x + VW + 40) continue;
       ctx.globalAlpha = e.kind === 'gloam' ? 0.4 : (e.alert > 0.4 ? 0.65 : 0.3);
       ctx.drawImage(e.kind === 'gloam' ? SPR.violet : (e.alert > 0.4 ? SPR.red : SPR.warm), ex - 14, ey - 14, 28, 28);
+    }
+
+    // water keeps a moonlit sheen even in the dark
+    if (level.def.theme === 'cavern') {
+      const c0 = Math.max(0, Math.floor(camera.x / TILE));
+      const c1 = Math.min(level.w - 1, Math.ceil((camera.x + VW) / TILE));
+      const r0 = Math.max(0, Math.floor(camera.y / TILE));
+      const r1 = Math.min(level.h - 1, Math.ceil((camera.y + VH) / TILE));
+      ctx.globalAlpha = 0.10;
+      ctx.fillStyle = '#7ff0e2';
+      for (let r = r0; r <= r1; r++) {
+        for (let c = c0; c <= c1; c++) {
+          if (level.rows[r][c] !== '~') continue;
+          const above = r > 0 ? level.rows[r - 1][c] : '.';
+          if (above === '~') continue;
+          const wob = Math.sin(ctxT * 2 + c * 0.7) * 1.5;
+          ctx.fillRect(c * TILE, r * TILE + wob, TILE, 1.6);
+        }
+      }
+      ctx.globalAlpha = 1;
     }
 
     // a faint warning glint on spikes, even in the dark
