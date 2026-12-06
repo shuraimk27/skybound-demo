@@ -3,30 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b111e" />
-  <title>Skybound — play in your browser</title>
-  <meta name="description" content="Skybound: a three-level 2D platformer demo. Play in the browser with touch or keyboard — no install." />
+  <meta name="theme-color" content="#05060c" />
+  <title>Skybound: Eclipse — play in your browser</title>
+  <meta name="description" content="Skybound: Eclipse — a light-in-darkness platformer. Carry an ember through three hand-built levels: the ruins at dusk, the flooded cavern, the eclipse." />
+  <meta property="og:title" content="Skybound: Eclipse" />
+  <meta property="og:description" content="A light-in-darkness platformer. Carry an ember. Light the beacons. Hold back the dark." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060c'/%3E%3Ccircle cx='32' cy='34' r='13' fill='%23ffb066'/%3E%3Ccircle cx='32' cy='30' r='8' fill='%23fff3dc'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/game.css" />
 </head>
 <body>
-  <div class="app">
-    <header class="top">
-      <span class="brand">SKYBOUND</span>
-      <span class="tag">final capstone  •  browser demo</span>
-    </header>
-    <div class="rotate">
-      <h1>SKYBOUND</h1>
-      <p>Rotate your phone to landscape, then tap <strong>PLAY</strong>.</p>
+  <div class="shell">
+    <div class="stage" id="stage">
+      <canvas id="game" width="960" height="540" tabindex="0" role="application"
+        aria-label="Skybound: Eclipse. A platformer. Move with A and D or the arrow keys, jump with Space, hold Shift or L to cast your ember's light, Escape to pause."></canvas>
+      <p class="sr-only" id="help">
+        Skybound: Eclipse. Move with A and D or the arrow keys. Jump with Space, W or Up. Hold Shift or L to cast
+        light: it reveals routes, burns shadow creatures, stuns hunters and lets you glide. Light the beacons to
+        refill your ember. Escape pauses, R restarts the level, M mutes.
+      </p>
+      <div class="rotate" aria-hidden="true">
+        <div class="rotate-card">
+          <span class="rotate-mark"></span>
+          <strong>Turn your phone sideways</strong>
+          <span>Skybound is a landscape game.</span>
+        </div>
+      </div>
     </div>
-    <main class="stage">
-      <canvas id="game" width="960" height="540" aria-label="Skybound game — use the arrow keys and space, or the touch controls" tabindex="0"></canvas>
-    </main>
-    <p class="hint">
-      Move with A/D or the arrow keys, or drag the left side of the screen. Jump with Space, or tap the right side.
-      Pause with Esc. Mute with M. Rotate a phone to landscape for the bigger view.
-    </p>
   </div>
   <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>
